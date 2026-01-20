@@ -1,0 +1,26 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ratelimiter-redis
+    ports:
+      - "6379:6379"
+
+  rate-limiter-1:
+    build: .
+    environment:
+      REDIS_HOST: ratelimiter-redis
+      REDIS_PORT: 6379
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+
+  rate-limiter-2:
+    build: .
+    environment:
+      REDIS_HOST: ratelimiter-redis
+      REDIS_PORT: 6379
+    ports:
+      - "8001:8000"
+    depends_on:
+      - redis
